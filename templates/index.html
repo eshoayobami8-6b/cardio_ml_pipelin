@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CardioPredict AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<!-- Background decoration -->
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<div class="container">
+    <div class="glass-panel">
+        <header>
+            <h1>CardioPredict AI</h1>
+            <p>Enter patient vitals for real-time risk assessment utilizing Advanced Machine Learning.</p>
+        </header>
+
+        <form id="prediction-form">
+            <!-- Computer Vision Integration Panels -->
+            <div class="cv-panels">
+                <!-- Face Detection Panel -->
+                <div class="cv-panel" id="face-panel">
+                    <h3>📷 Face Analysis</h3>
+                    <p>Upload a photo to auto-detect Age & Gender.</p>
+                    <input type="file" id="face-upload" accept="image/*" class="file-input">
+                    <label for="face-upload" class="upload-btn">Select Photo</label>
+                    <div class="cv-status" id="face-status"></div>
+                </div>
+                
+                <!-- Document OCR Panel -->
+                <div class="cv-panel" id="ocr-panel">
+                    <h3>📄 Medical Document</h3>
+                    <p>Upload a blood test chart to auto-fill vitals.</p>
+                    <input type="file" id="ocr-upload" accept="image/*" class="file-input">
+                    <label for="ocr-upload" class="upload-btn">Upload Chart</label>
+                    <div class="cv-status" id="ocr-status"></div>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <!-- Group 1: Demographics -->
+                <div class="input-group">
+                    <label for="age">Age (Years)</label>
+                    <input type="number" id="age" name="age" required min="20" max="100" value="50">
+                </div>
+                <div class="input-group">
+                    <label for="gender">Gender</label>
+                    <select id="gender" name="gender" required>
+                        <option value="1">Female</option>
+                        <option value="2">Male</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="height">Height (cm)</label>
+                    <input type="number" id="height" name="height" required min="100" max="230" value="165">
+                </div>
+                <div class="input-group">
+                    <label for="weight">Weight (kg)</label>
+                    <input type="number" id="weight" name="weight" required min="30" max="200" value="70">
+                </div>
+                
+                <!-- Group 2: Vitals -->
+                <div class="input-group">
+                    <label for="ap_hi">Systolic BP (Normal: <120)</label>
+                    <input type="number" id="ap_hi" name="ap_hi" required min="60" max="250" value="120">
+                </div>
+                <div class="input-group">
+                    <label for="ap_lo">Diastolic BP (Normal: <80)</label>
+                    <input type="number" id="ap_lo" name="ap_lo" required min="40" max="150" value="80">
+                </div>
+                
+                <!-- Group 3: Blood Work -->
+                <div class="input-group">
+                    <label for="cholesterol">Cholesterol</label>
+                    <select id="cholesterol" name="cholesterol" required>
+                        <option value="1">Normal</option>
+                        <option value="2">Above Normal</option>
+                        <option value="3">Well Above Normal</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="gluc">Glucose</label>
+                    <select id="gluc" name="gluc" required>
+                        <option value="1">Normal</option>
+                        <option value="2">Above Normal</option>
+                        <option value="3">Well Above Normal</option>
+                    </select>
+                </div>
+                
+                <!-- Group 4: Lifestyle -->
+                <div class="input-group">
+                    <label for="smoke">Smoking</label>
+                    <select id="smoke" name="smoke" required>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="alco">Alcohol Intake</label>
+                    <select id="alco" name="alco" required>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="active">Physical Activity</label>
+                    <select id="active" name="active" required>
+                        <option value="1" selected>Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submit-btn">
+                <span>Analyze Patient Data</span>
+                <div class="spinner" id="btn-spinner" style="display: none;"></div>
+            </button>
+        </form>
+
+        <div id="results-panel" class="results-panel hidden">
+            <h2>Assessment Results</h2>
+            <div class="risk-meter">
+                <div class="risk-fill" id="risk-fill"></div>
+            </div>
+            <p id="risk-text" class="risk-text">75% High Risk</p>
+            <p class="disclaimer">⚠️ Not a substitute for professional medical diagnosis or treatment.</p>
+        </div>
+    </div>
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
